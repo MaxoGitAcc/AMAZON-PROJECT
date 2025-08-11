@@ -7,13 +7,18 @@ import {loadCart} from '../data/cart.js';
 
 
 async function loadPage() {
-    await loadProductsFetch()
+    try {
+        await loadProductsFetch()
 
-    const value = await new Promise((resolve) => {
-        loadCart(() => {
-            resolve('value3');
-        });
-    })
+        const value = await new Promise((resolve) => {
+            //throw 'error2'
+            loadCart(() => {
+                resolve('value3');
+            });
+        })
+    } catch(error) {
+        console.error('Unexpected error. Pls try again leter');
+    }
 
     renderOrderSummary();
     renderPaymentSummary();
