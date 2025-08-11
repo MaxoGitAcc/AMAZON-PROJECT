@@ -10,6 +10,10 @@ export function renderPaymentSummary() {
 
   cart.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
+    if(!product) {
+      console.warn(`Product not found for Id: ${cartItem.productId}`);
+      return;
+    }
     productPriceCents += product.priceCents * cartItem.quantity;
 
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
