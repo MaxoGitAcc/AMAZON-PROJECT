@@ -55,7 +55,7 @@ export function renderOrderSummary() {
               <span>
                 Quantity: <span class="quantity-label">${cartItem.quantity}</span>
               </span>
-              <span class="update-quantity-link link-primary">
+              <span class="update-quantity-link link-primary js-update-quantity">
                 Update
               </span>
               <span class="delete-quantity-link link-primary js-delete-link
@@ -146,4 +146,38 @@ export function renderOrderSummary() {
         renderPaymentSummary();
       });
     });
+
+    document.querySelectorAll('.js-update-quantity').forEach((link) => {
+      link.addEventListener('click', () => {
+        const container = link.closest('.product-quantity');
+        const productId = container.closest('.js-cart-item-container').querySelector('.js-delete-link').dataset.productId;
+
+        const cureentQuantity = container.querySelector('.quantity-label').textContent;
+
+        container.innerHTML = `
+          <span>
+            quantity: <input type="number" min="1" value="${cureentQuantity}" class="js-quantity-input">
+          </span>
+          <span class="save-qeuantity-link link-primary js-save-quantity" data-product-id="${productId}">Save</span>
+          <span class="save-qeuantity-link link-primary js-cancel-quantity">Cancel</span>
+          `;
+
+          container.querySelector('.js-save-quantity').addEventListener('click', () => {
+            const newQuantity = Number(container.querySelector('.js-quantity-input').value);
+            if(newQuantity > 0) {
+              const cartItem = cart.find(item => item.productId === productId);
+              if(cartItem) {
+                cartItem.quantity = newQuantity;
+              } 
+              localStorage.setItem('cart', JSON.stringify(cart));
+              renderOrderSummary();
+              renderPaymentSummary();
+            }
+          });
+
+          container.querySelector('.js-cancel-quantity').addEventListener('click', () => {
+            renderOrderSummary();
+          })
+      })
+    })
 }
