@@ -51,8 +51,8 @@ function renderProductsGrid() {
           ${product.getPrice()}
         </div>
 
-        <div class="product-quantity-container">
-          <select>
+        <div class="product-quantity-container js-quatity-selector">
+          <select class="quatity-selector">
             <option selected value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -91,7 +91,11 @@ function renderProductsGrid() {
     .forEach((button) => {
       button.addEventListener('click', () => {
         const productId = button.dataset.productId;
-        addToCart(productId);
+
+        const quantitySelector = button.closest('.product-container').querySelector('select');
+        const quantity = Number(quantitySelector.value);
+
+        addToCart(productId, quantity);
         updateCartQuantity();
       });
     });
