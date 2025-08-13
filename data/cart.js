@@ -101,3 +101,13 @@ export function updateCartQuantity() {
 
   document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 }
+
+export function updateCartQuantityCheckout() {
+  let cartQuantity = 0;
+
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+
+  document.querySelector('.js-items-count').innerHTML = `Items: ${cartQuantity}`;
+}
